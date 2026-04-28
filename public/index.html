@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ESTEBU Premium Skin Care</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="ESTEBU home">
+        <span>ESTEBU</span>
+        <small>Premium Skin Care</small>
+      </a>
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#products">제품</a>
+        <a href="#ritual">케어 리추얼</a>
+        <a href="#admin">관리자</a>
+      </nav>
+      <button class="cart-button" type="button" data-open-cart>
+        <span>Cart</span>
+        <strong data-cart-count>0</strong>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">TRANEX HOLIC CREAM</p>
+          <h1>화사함과 수분감을 동시에 설계한 프리미엄 크림</h1>
+          <p>
+            기미, 잡티, 칙칙한 피부톤을 위한 트라넥삼산 케어 라인을 중심으로
+            6가지 크림 컬렉션을 선보입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#products">제품 보기</a>
+            <a class="secondary-link" href="#ritual">브랜드 스토리</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="/assets/product-stage.png" alt="에스떼뷰 트라넥스 홀릭 크림 패키지" />
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="브랜드 핵심 가치">
+        <div>
+          <strong>6</strong>
+          <span>Premium Creams</span>
+        </div>
+        <div>
+          <strong>50g</strong>
+          <span>Core Volume</span>
+        </div>
+        <div>
+          <strong>99%</strong>
+          <span>Seller Rating Sample</span>
+        </div>
+      </section>
+
+      <section class="section intro">
+        <div>
+          <p class="eyebrow">WHY ESTEBU</p>
+          <h2>고급 화장품 브랜드로 확장하기 좋은 첫 화면</h2>
+        </div>
+        <p>
+          단일 상품 상세페이지가 아니라 수분크림, 미백 케어, 진정 케어, 탄력 케어까지
+          자연스럽게 추가 판매할 수 있는 쇼핑몰 구조입니다.
+        </p>
+      </section>
+
+      <section class="feature-band" id="ritual">
+        <div class="feature-image">
+          <img src="/assets/model-story.png" alt="건강하고 윤기 있는 피부 모델 이미지" />
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">SKIN RITUAL</p>
+          <h2>기미와 잡티 고민부터, 데일리 수분 장벽까지</h2>
+          <ul>
+            <li>부담 없는 가벼운 제형과 고급스러운 마무리</li>
+            <li>트라넥삼산, 히알루론산, 시카, 펩타이드 라인 확장</li>
+            <li>상품 상세, 장바구니, 주문 접수, 관리자 확인까지 포함</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section products-section" id="products">
+        <div class="section-heading">
+          <p class="eyebrow">COLLECTION</p>
+          <h2>프리미엄 크림 6종</h2>
+        </div>
+        <div class="product-grid" data-products></div>
+      </section>
+
+      <section class="detail-band">
+        <div class="detail-copy">
+          <p class="eyebrow">TEXTURE</p>
+          <h2>피부에 부드럽게 밀착되는 수분 크림 텍스처</h2>
+          <p>
+            상세페이지에서 보이던 효능 중심 문구를 브랜드 언어로 다듬어
+            제품 신뢰도와 프리미엄 이미지를 함께 강화했습니다.
+          </p>
+        </div>
+        <img src="/assets/texture.png" alt="피부 위에 바른 수분 크림 텍스처" />
+      </section>
+
+      <section class="admin-section" id="admin">
+        <div class="section-heading">
+          <p class="eyebrow">BACK OFFICE</p>
+          <h2>관리자 주문 확인</h2>
+        </div>
+        <div class="admin-layout">
+          <form class="admin-editor" data-product-editor>
+            <label>
+              상품 선택
+              <select name="productId" data-admin-product-select></select>
+            </label>
+            <label>
+              상품명
+              <input name="name" type="text" />
+            </label>
+            <label>
+              판매가
+              <input name="price" type="number" min="0" step="100" />
+            </label>
+            <label>
+              설명
+              <textarea name="description" rows="4"></textarea>
+            </label>
+            <button class="primary-button" type="submit">상품 수정</button>
+            <p class="form-note" data-admin-message></p>
+          </form>
+          <div class="orders-panel">
+            <div class="orders-header">
+              <h3>최근 주문</h3>
+              <button type="button" data-refresh-orders>새로고침</button>
+            </div>
+            <div data-orders></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" data-cart aria-hidden="true">
+      <div class="cart-panel">
+        <div class="cart-head">
+          <h2>장바구니</h2>
+          <button type="button" data-close-cart aria-label="닫기">×</button>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+        <form class="checkout-form" data-checkout-form>
+          <label>
+            이름
+            <input name="name" type="text" required />
+          </label>
+          <label>
+            연락처
+            <input name="phone" type="tel" required />
+          </label>
+          <label>
+            배송 주소
+            <input name="address" type="text" placeholder="결제 연동 전 주문 접수용" />
+          </label>
+          <label>
+            요청사항
+            <textarea name="memo" rows="3"></textarea>
+          </label>
+          <div class="checkout-total">
+            <span>총 결제 예정 금액</span>
+            <strong data-cart-total>0원</strong>
+          </div>
+          <button class="primary-button" type="submit">주문 접수</button>
+          <p class="form-note" data-checkout-message></p>
+        </form>
+      </div>
+    </aside>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
